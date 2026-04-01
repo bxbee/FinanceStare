@@ -13,10 +13,10 @@ interface WatchlistDao {
     fun getWatchlist(): Flow<List<WatchlistEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun addToWatchlist(item: WatchlistEntity): Long
+    fun addToWatchlist(item: WatchlistEntity): Long
 
     @Delete
-    suspend fun removeFromWatchlist(item: WatchlistEntity): Int
+    fun removeFromWatchlist(item: WatchlistEntity): Int
     
     @Query("SELECT EXISTS(SELECT * FROM watchlist WHERE id = :id)")
     fun isWatched(id: String): Flow<Boolean>

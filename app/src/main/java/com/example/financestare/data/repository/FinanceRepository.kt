@@ -31,10 +31,14 @@ class FinanceRepository(private val watchlistDao: WatchlistDao) {
     }
 
     suspend fun addToWatchlist(assetId: String) {
-        watchlistDao.addToWatchlist(WatchlistEntity(assetId))
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            watchlistDao.addToWatchlist(WatchlistEntity(assetId))
+        }
     }
 
     suspend fun removeFromWatchlist(assetId: String) {
-        watchlistDao.removeFromWatchlist(WatchlistEntity(assetId))
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            watchlistDao.removeFromWatchlist(WatchlistEntity(assetId))
+        }
     }
 }
