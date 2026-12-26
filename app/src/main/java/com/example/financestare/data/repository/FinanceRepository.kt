@@ -5,6 +5,7 @@ import com.example.financestare.data.local.WatchlistDao
 import com.example.financestare.data.local.WatchlistEntity
 import com.example.financestare.data.model.Asset
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 class FinanceRepository(private val watchlistDao: WatchlistDao) {
@@ -25,9 +26,11 @@ class FinanceRepository(private val watchlistDao: WatchlistDao) {
     }
 
     suspend fun toggleWatchlist(asset: Asset) {
-        // We'll read the current state. A simple way without a one-shot read is to try remove/add manually
-        // But better yet, we can pass a boolean indicating current state from the UI if we know it.
-        // Or we let the ViewModel decide based on current list.
+        if (isWatched(asset.id).first()) {
+            removeFromWatchlist(asset.id)
+        } else {
+            addToWatchlist(asset.id)
+        }
     }
 
     suspend fun addToWatchlist(assetId: String) {

@@ -24,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import com.example.financestare.data.model.Asset
 import com.example.financestare.viewmodel.FinanceViewModel
 
@@ -129,14 +129,19 @@ fun AssetItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                AsyncImage(
+                SubcomposeAsyncImage(
                     model = asset.logoUrl,
                     contentDescription = "${asset.name} logo",
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
                         .background(Color.White),
-                    contentScale = ContentScale.Inside
+                    contentScale = ContentScale.Inside,
+                    error = {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Text(asset.name.take(1), color = Color.Black)
+                        }
+                    }
                 )
                 IconButton(
                     onClick = onToggleWatchlist,
